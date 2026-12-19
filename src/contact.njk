@@ -1,0 +1,54 @@
+---
+layout: base.njk
+permalink: contact.html
+pageKey: contact
+---
+{%- set wa = "https://wa.me/" + (site.phone | intl) %}
+{%- set tel = "tel:+" + (site.phone | intl) %}
+{%- set f = contact.form %}
+<section class="hero sm">
+  <div class="wrap">
+    <div class="eyebrow">{{ contact.hero.eyebrow }}</div>
+    <h1>{{ contact.hero.title }}</h1>
+  </div>
+</section>
+
+<section>
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <p class="lead" style="color:var(--navy)">{{ contact.lead }}</p>
+      {%- for para in contact.body | paras %}
+      <p>{{ para }}</p>
+      {%- endfor %}
+      <div class="direct">
+        <a class="btn btn-wa" href="{{ wa }}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>{{ contact.whatsapp_button }}</a>
+        <a class="btn btn-teal" href="{{ tel }}"><svg><use href="#i-ph"/></svg>{{ site.phone }}</a>
+      </div>
+    </div>
+    <form class="form reveal" id="lead">
+      <h3>{{ f.title }}</h3>
+      <div class="row2">
+        <div class="field"><label for="f-name">{{ f.label_name }}</label><input id="f-name" name="name" required autocomplete="name"></div>
+        <div class="field"><label for="f-org">{{ f.label_org }}</label><input id="f-org" name="org" autocomplete="organization"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="f-phone">{{ f.label_phone }}</label><input id="f-phone" name="phone" type="tel" required autocomplete="tel" dir="ltr" style="text-align:right"></div>
+        <div class="field"><label for="f-mail">{{ f.label_email }}</label><input id="f-mail" name="email" type="email" autocomplete="email" dir="ltr" style="text-align:right"></div>
+      </div>
+      <div class="field"><label for="f-topic">{{ f.label_topic }}</label>
+        <select id="f-topic" name="topic">{% for topic in f.topics %}<option>{{ topic }}</option>{% endfor %}</select></div>
+      <div class="field"><label for="f-msg">{{ f.label_message }}</label><textarea id="f-msg" name="message"></textarea></div>
+      <button class="btn btn-teal" type="submit">{{ f.submit }}</button>
+      {%- if f.note %}
+      <p class="note">{{ f.note }}</p>
+      {%- endif %}
+    </form>
+  </div>
+</section>
+<script>
+document.getElementById('lead').addEventListener('submit',function(e){
+  e.preventDefault();var f=e.target,t='פנייה מהאתר\n'+
+  'שם: '+f.name.value+'\nארגון: '+f.org.value+'\nטלפון: '+f.phone.value+'\nאימייל: '+f.email.value+'\nנושא: '+f.topic.value+'\n'+f.message.value;
+  window.open('{{ wa }}?text='+encodeURIComponent(t),'_blank');
+});
+</script>

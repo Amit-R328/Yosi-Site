@@ -1,0 +1,46 @@
+---
+layout: base.njk
+permalink: consulting.html
+pageKey: consulting
+---
+
+<section class="hero sm">
+  <div class="wrap">
+    <div class="eyebrow">{{ consulting.hero.eyebrow }}</div>
+    <h1>{{ consulting.hero.title }}</h1>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="lead" style="color:var(--navy)">{{ consulting.intro.lead }}</p>
+      {%- for para in consulting.intro.text1 | paras %}
+      <p>{{ para }}</p>
+      {%- endfor %}
+    </div>
+    <div class="reveal">
+      {%- for para in consulting.intro.text2 | paras %}
+      <p>{{ para }}</p>
+      {%- endfor %}
+      <p class="hl" style="margin-top:26px">{{ consulting.intro.highlight }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="grey">
+  <div class="wrap">
+    <h2 class="u reveal">{{ consulting.services.title }}</h2>
+    <div class="svc-grid">{% for svc in consulting.services.items %}<article class="svc reveal"><span class="num">{{ "0" if loop.index < 10 }}{{ loop.index }}</span><h3>{{ svc.title }}</h3><p>{{ svc.text }}</p></article>{% endfor %}</div>
+  </div>
+</section>
+
+<section class="teal-sec">
+  <div class="wrap retainer">
+    <div class="badge reveal"><span>{{ consulting.retainer.badge | fmt | safe }}</span></div>
+    <div class="reveal">
+      <h2>{{ consulting.retainer.title }}</h2>
+      <p style="margin-top:22px;font-size:19px">{{ consulting.retainer.text }}</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,91 @@
+{%- set pages = {home: home, consulting: consulting, payroll: payroll, about: about, contact: contact} -%}
+{%- set p = pages[pageKey] -%}
+{%- set navItems = [
+  {key: "home", href: "index.html"},
+  {key: "consulting", href: "consulting.html"},
+  {key: "payroll", href: "payroll.html"},
+  {key: "about", href: "about.html"},
+  {key: "contact", href: "contact.html"}
+] -%}
+{%- set wa = "https://wa.me/" + (site.phone | intl) -%}
+{%- set tel = "tel:+" + (site.phone | intl) -%}
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ p.seo_title }}</title>
+<meta name="description" content="{{ p.seo_description }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&family=Secular+One&display=swap" rel="stylesheet">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+{% include "sprite.njk" %}
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="brand" aria-label="{{ site.footer.title }} - דף הבית">
+      <img class="logo" src="{{ site.logo_header | rel }}" alt="YS" width="62" height="52">
+      <span class="brand-name">{{ site.name }}<small>{{ site.tagline }}</small></span>
+    </a>
+    <ul class="menu" id="menu">{% for n in navItems %}<li><a href="{{ n.href }}"{% if n.key == pageKey %} aria-current="page"{% endif %}>{{ site.nav[n.key] }}</a></li>{% endfor %}</ul>
+    <div class="nav-actions">
+      <a href="#" class="lang" title="גרסה באנגלית: בשלב הבא">EN</a>
+      <a class="btn btn-wa btn-sm" href="{{ wa }}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span class="lbl">{{ site.whatsapp_label }}</span></a>
+      <button class="burger" aria-label="תפריט" aria-controls="menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+<main>
+{{ content | safe }}
+{%- if p.cta %}
+<div class="cta-band">
+  <div class="wrap">
+    <p class="display">{{ p.cta.text }}</p>
+    <div class="acts">
+      <a class="btn btn-lime" href="contact.html">{{ p.cta.button }}</a>
+      <a class="btn btn-line" href="{{ wa }}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>{{ site.whatsapp_label }}</a>
+    </div>
+  </div>
+</div>
+{%- endif %}
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <img class="foot-logo" src="{{ site.logo_footer | rel }}" alt="Yosef Shlomo" width="120" height="101">
+        <h4>{{ site.footer.title }}</h4>
+        <p class="tag">{{ site.footer.tagline }}</p>
+      </div>
+      <div>
+        <h4>{{ site.footer.nav_title }}</h4>
+        <ul>{% for n in navItems %}<li><a href="{{ n.href }}">{{ site.nav[n.key] }}</a></li>{% endfor %}</ul>
+      </div>
+      <div>
+        <h4>{{ site.footer.contact_title }}</h4>
+        <ul>
+          <li><a href="{{ tel }}" dir="ltr">{{ site.phone }}</a></li>
+          <li><a href="{{ wa }}" target="_blank" rel="noopener">{{ site.whatsapp_label }}</a></li>
+          <li><a href="contact.html">{{ site.footer.form_link }}</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy"><span>© {{ year }} {{ site.footer.copyright }}</span></div>
+  </div>
+</footer>
+<a class="fab" href="{{ wa }}" target="_blank" rel="noopener" aria-label="{{ site.whatsapp_label }}"><svg><use href="#i-wa"/></svg></a>
+<script>
+(function(){
+  var b=document.querySelector('.burger'),m=document.getElementById('menu');
+  b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+  var els=document.querySelectorAll('.reveal,.process');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in','go')});return;}
+  var io=new IntersectionObserver(function(ents){ents.forEach(function(e){if(e.isIntersecting){e.target.classList.add(e.target.classList.contains('process')?'go':'in');io.unobserve(e.target);}})},{threshold:.15});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>

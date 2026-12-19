@@ -1,0 +1,71 @@
+---
+layout: base.njk
+permalink: index.html
+pageKey: home
+---
+{%- set tel = "tel:+" + (site.phone | intl) %}
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">{{ home.hero.eyebrow }}</div>
+    <h1>{{ home.hero.title }}</h1>
+    <p class="hero-sub">{{ home.hero.sub }}</p>
+    <div class="hero-cta">
+      <a class="btn btn-lime" href="contact.html">{{ home.hero.button }}</a>
+      <a class="btn btn-line" href="{{ tel }}"><svg><use href="#i-ph"/></svg>{{ site.phone }}</a>
+    </div>
+  </div>
+</section>
+
+<div class="overlap">
+  <div class="wrap">
+    <div class="ov-grid reveal">
+      <div>
+        <h2>{{ home.intro.title }}</h2>
+        <p style="margin-top:22px;font-size:19px">{{ home.intro.lead }}</p>
+        <div class="quote">{{ home.intro.quote | fmt | safe }}</div>
+      </div>
+      <div style="align-self:center">
+        {%- for para in home.intro.body | paras %}
+        <p>{{ para }}</p>
+        {%- endfor %}
+        <div class="chips">{% for chip in home.intro.chips %}<span class="chip">{{ chip }}</span>{% endfor %}</div>
+        <p style="margin-top:26px">{{ home.intro.closing }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="grey">
+  <div class="wrap">
+    <div class="split wide-l">
+      <div class="reveal">
+        <p class="statement">{{ home.approach.statement }} <em>{{ home.approach.statement_em }}</em></p>
+      </div>
+      <div class="reveal">
+        {%- for para in home.approach.body | paras %}
+        <p>{{ para }}</p>
+        {%- endfor %}
+      </div>
+    </div>
+    <div class="angles">
+      {%- for angle in home.approach.angles %}
+      <div class="angle reveal">
+        <div class="ic"><svg><use href="#i-{{ angle.icon }}"/></svg></div>
+        <h3>{{ angle.title }}</h3>
+        <p>{{ angle.text }}</p>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="u reveal">{{ home.areas.title }}</h2>
+    <div class="paths">
+      {%- for card in home.areas.cards %}
+      <a class="path reveal" href="{{ card.link }}.html"><span class="n">{{ "0" if loop.index < 10 }}{{ loop.index }}</span><h3>{{ card.title }}</h3><p>{{ card.text }}</p><span class="go">{{ home.areas.link_label }}</span></a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

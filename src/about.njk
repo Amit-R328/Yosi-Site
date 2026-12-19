@@ -1,0 +1,37 @@
+---
+layout: base.njk
+permalink: about.html
+pageKey: about
+---
+
+<section class="hero sm">
+  <div class="wrap">
+    <div class="eyebrow">{{ about.hero.eyebrow }}</div>
+    <h1>{{ about.hero.title }}</h1>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split" style="grid-template-columns:.8fr 1.2fr;gap:80px">
+    {%- if about.photo %}
+    <img class="photo reveal" src="{{ about.photo | rel }}" alt="{{ about.photo_alt }}">
+    {%- else %}
+    <div class="photo-ph reveal"><span>{{ about.photo_placeholder }}</span></div>
+    {%- endif %}
+    <div class="reveal">
+      <h2>{{ about.name }}</h2>
+      <p class="role" style="margin-top:6px">{{ about.role }}</p>
+      <p class="lead" style="color:var(--navy)">{{ about.lead }}</p>
+      <div class="timeline">
+        {%- for item in about.timeline %}
+        <div class="tl"><span class="t">{{ item.title }}</span><p>{{ item.text }}</p></div>
+        {%- endfor %}
+      </div>
+      <h3 style="font-size:26px;color:var(--teal-d);margin-bottom:14px">{{ about.highlight_title }}</h3>
+      {%- for para in about.body | paras %}
+      <p>{{ para }}</p>
+      {%- endfor %}
+      <p class="hl">{{ about.closing }}</p>
+    </div>
+  </div>
+</section>

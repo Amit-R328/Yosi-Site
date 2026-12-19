@@ -1,0 +1,23 @@
+{
+  "name": "יוסף שלמה",
+  "tagline": "עורך דין · בודק שכר מוסמך",
+  "logo_header": "/img/logo-navy.svg",
+  "logo_footer": "/img/logo-white.svg",
+  "phone": "052-8338125",
+  "whatsapp_label": "וואטסאפ",
+  "nav": {
+    "home": "בית",
+    "consulting": "ייעוץ משפטי שוטף",
+    "payroll": "בקרת שכר והתייעלות",
+    "about": "אודות",
+    "contact": "יצירת קשר"
+  },
+  "footer": {
+    "title": "יוסף שלמה, עורך דין",
+    "tagline": "עורך דין בתחום דיני העבודה ובודק שכר מוסמך",
+    "nav_title": "ניווט",
+    "contact_title": "יצירת קשר",
+    "form_link": "טופס יצירת קשר",
+    "copyright": "יוסף שלמה, עורך דין"
+  }
+}

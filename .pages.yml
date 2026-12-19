@@ -1,0 +1,347 @@
+# Pages CMS configuration (https://pagescms.org)
+# Each entry below is one screen in the editor. The content lives in src/_data/*.json.
+
+media:
+  input: src/img
+  output: /img
+  categories: [image]
+  rename: safe
+
+settings:
+  content:
+    merge: true
+  commit:
+    templates:
+      update: "content: update {filename} (via Pages CMS)"
+
+content:
+  # ───────────────────────── Site-wide ─────────────────────────
+  - name: site
+    label: הגדרות כלליות
+    type: file
+    path: src/_data/site.json
+    fields:
+      - { name: name, label: שם (בכותרת העליונה), type: string, required: true }
+      - { name: tagline, label: שורת תיאור מתחת לשם, type: string }
+      - { name: logo_header, label: לוגו עליון, type: image }
+      - { name: logo_footer, label: לוגו תחתון, type: image }
+      - name: phone
+        label: טלפון
+        type: string
+        required: true
+        description: "בפורמט 052-1234567. משמש גם לקישורי הוואטסאפ בכל האתר."
+      - { name: whatsapp_label, label: טקסט כפתור וואטסאפ, type: string }
+      - name: nav
+        label: תפריט ניווט
+        type: object
+        fields:
+          - { name: home, label: בית, type: string }
+          - { name: consulting, label: ייעוץ משפטי, type: string }
+          - { name: payroll, label: בקרת שכר, type: string }
+          - { name: about, label: אודות, type: string }
+          - { name: contact, label: יצירת קשר, type: string }
+      - name: footer
+        label: תחתית האתר
+        type: object
+        fields:
+          - { name: title, label: כותרת, type: string }
+          - { name: tagline, label: שורת תיאור, type: string }
+          - { name: nav_title, label: כותרת עמודת הניווט, type: string }
+          - { name: contact_title, label: כותרת עמודת יצירת קשר, type: string }
+          - { name: form_link, label: טקסט הקישור לטופס, type: string }
+          - { name: copyright, label: שורת זכויות יוצרים, type: string, description: "השנה מתווספת אוטומטית." }
+
+  # ───────────────────────── Home ─────────────────────────
+  - name: home
+    label: דף הבית
+    type: file
+    path: src/_data/home.json
+    fields:
+      - { name: seo_title, label: כותרת הדף בגוגל ובלשונית הדפדפן, type: string }
+      - { name: seo_description, label: תיאור הדף בגוגל, type: text }
+      - name: hero
+        label: פתיח
+        type: object
+        fields:
+          - { name: eyebrow, label: שורה עליונה קטנה, type: string }
+          - { name: title, label: כותרת ראשית, type: string }
+          - { name: sub, label: כותרת משנה, type: text }
+          - { name: button, label: טקסט הכפתור, type: string }
+      - name: intro
+        label: מבוא
+        type: object
+        fields:
+          - { name: title, label: כותרת, type: string }
+          - { name: lead, label: פסקת פתיחה, type: text }
+          - name: quote
+            label: ציטוט
+            type: text
+            description: "להדגשה יש להקיף מילים בשתי כוכביות מכל צד: \\*\\*מילה\\*\\*. ירידת שורה נשמרת."
+          - { name: body, label: טקסט, type: text, description: "שורה ריקה מתחילה פסקה חדשה." }
+          - { name: chips, label: תגיות קהל יעד, type: string, list: true }
+          - { name: closing, label: פסקת סיום, type: text }
+      - name: approach
+        label: הגישה המקצועית
+        type: object
+        fields:
+          - { name: statement, label: משפט מפתח, type: string }
+          - { name: statement_em, label: המשך המשפט (מודגש), type: string }
+          - { name: body, label: טקסט, type: text, description: "שורה ריקה מתחילה פסקה חדשה." }
+          - name: angles
+            label: זוויות
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: icon
+                label: אייקון
+                type: select
+                options:
+                  values:
+                    - { value: law, label: מאזניים }
+                    - { value: chart, label: גרף }
+                    - { value: doc, label: מסמך }
+                    - { value: calc, label: מחשבון }
+                    - { value: shield, label: מגן }
+                    - { value: coin, label: זכוכית מגדלת }
+              - { name: title, label: כותרת, type: string }
+              - { name: text, label: טקסט, type: text }
+      - name: areas
+        label: תחומי הליווי
+        type: object
+        fields:
+          - { name: title, label: כותרת, type: string }
+          - { name: link_label, label: טקסט הקישור בכל כרטיס, type: string }
+          - name: cards
+            label: כרטיסים
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - { name: title, label: כותרת, type: string }
+              - { name: text, label: טקסט, type: text }
+              - name: link
+                label: מוביל לעמוד
+                type: select
+                options:
+                  values:
+                    - { value: consulting, label: ייעוץ משפטי שוטף }
+                    - { value: payroll, label: בקרת שכר והתייעלות }
+                    - { value: about, label: אודות }
+                    - { value: contact, label: יצירת קשר }
+      - name: cta
+        label: רצועת קריאה לפעולה (תחתית הדף)
+        type: object
+        fields:
+          - { name: text, label: טקסט, type: string }
+          - { name: button, label: טקסט הכפתור, type: string }
+
+  # ───────────────────────── Consulting ─────────────────────────
+  - name: consulting
+    label: ייעוץ משפטי שוטף
+    type: file
+    path: src/_data/consulting.json
+    fields:
+      - { name: seo_title, label: כותרת הדף בגוגל ובלשונית הדפדפן, type: string }
+      - { name: seo_description, label: תיאור הדף בגוגל, type: text }
+      - name: hero
+        label: פתיח
+        type: object
+        fields:
+          - { name: eyebrow, label: שורה עליונה קטנה, type: string }
+          - { name: title, label: כותרת ראשית, type: text }
+      - name: intro
+        label: מבוא
+        type: object
+        fields:
+          - { name: lead, label: פסקת פתיחה, type: text }
+          - { name: text1, label: טקסט (עמודה ראשונה), type: text, description: "שורה ריקה מתחילה פסקה חדשה." }
+          - { name: text2, label: טקסט (עמודה שנייה), type: text, description: "שורה ריקה מתחילה פסקה חדשה." }
+          - { name: highlight, label: פסקה מודגשת, type: text }
+      - name: services
+        label: השירותים
+        type: object
+        fields:
+          - { name: title, label: כותרת, type: string }
+          - name: items
+            label: שירותים
+            type: object
+            description: "המספור (01, 02...) נוצר אוטומטית לפי הסדר."
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{index}. {title}"
+            fields:
+              - { name: title, label: כותרת, type: string }
+              - { name: text, label: טקסט, type: text }
+      - name: retainer
+        label: התקשרות חודשית
+        type: object
+        fields:
+          - { name: badge, label: טקסט בעיגול, type: text, description: "ירידת שורה נשמרת." }
+          - { name: title, label: כותרת, type: text }
+          - { name: text, label: טקסט, type: text }
+      - name: cta
+        label: רצועת קריאה לפעולה (תחתית הדף)
+        type: object
+        fields:
+          - { name: text, label: טקסט, type: string }
+          - { name: button, label: טקסט הכפתור, type: string }
+
+  # ───────────────────────── Payroll ─────────────────────────
+  - name: payroll
+    label: בקרת שכר והתייעלות
+    type: file
+    path: src/_data/payroll.json
+    fields:
+      - { name: seo_title, label: כותרת הדף בגוגל ובלשונית הדפדפן, type: string }
+      - { name: seo_description, label: תיאור הדף בגוגל, type: text }
+      - name: hero
+        label: פתיח
+        type: object
+        fields:
+          - { name: eyebrow, label: שורה עליונה קטנה, type: string }
+          - { name: title, label: כותרת ראשית, type: text }
+          - { name: sub, label: כותרת משנה, type: text }
+      - name: question
+        label: שאלת הפתיחה
+        type: object
+        fields:
+          - { name: title, label: כותרת, type: string }
+          - { name: lead, label: פסקת פתיחה, type: text }
+          - { name: body, label: טקסט, type: text, description: "שורה ריקה מתחילה פסקה חדשה." }
+      - name: control
+        label: בקרת שכר מקצועית
+        type: object
+        fields:
+          - { name: title, label: כותרת, type: string }
+          - { name: text, label: טקסט, type: text }
+          - { name: lenses_intro, label: משפט מקדים לנקודות המבט, type: string }
+          - name: lenses
+            label: נקודות מבט
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - { name: title, label: כותרת, type: string }
+              - { name: text, label: טקסט, type: text }
+      - name: process
+        label: מה כוללת הבדיקה
+        type: object
+        fields:
+          - { name: title, label: כותרת, type: string }
+          - name: steps
+            label: שלבים
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: icon
+                label: אייקון
+                type: select
+                options:
+                  values:
+                    - { value: law, label: מאזניים }
+                    - { value: chart, label: גרף }
+                    - { value: doc, label: מסמך }
+                    - { value: calc, label: מחשבון }
+                    - { value: shield, label: מגן }
+                    - { value: coin, label: זכוכית מגדלת }
+              - { name: title, label: כותרת, type: string }
+              - { name: text, label: טקסט, type: text }
+      - name: deliver
+        label: מה מקבל הארגון
+        type: object
+        fields:
+          - { name: title, label: כותרת, type: string }
+          - { name: intro, label: משפט מקדים, type: string }
+          - { name: items, label: סעיפים, type: text, list: true }
+      - name: cta
+        label: רצועת קריאה לפעולה (תחתית הדף)
+        type: object
+        fields:
+          - { name: text, label: טקסט, type: string }
+          - { name: button, label: טקסט הכפתור, type: string }
+
+  # ───────────────────────── About ─────────────────────────
+  - name: about
+    label: אודות
+    type: file
+    path: src/_data/about.json
+    fields:
+      - { name: seo_title, label: כותרת הדף בגוגל ובלשונית הדפדפן, type: string }
+      - { name: seo_description, label: תיאור הדף בגוגל, type: text }
+      - name: hero
+        label: פתיח
+        type: object
+        fields:
+          - { name: eyebrow, label: שורה עליונה קטנה, type: string }
+          - { name: title, label: כותרת ראשית, type: text }
+      - name: photo
+        label: תמונה מקצועית
+        type: image
+        description: "מומלץ תמונה לאורך (יחס 4:5). כל עוד לא נבחרה תמונה מוצג ריבוע עם טקסט חלופי."
+      - { name: photo_alt, label: תיאור התמונה (לנגישות), type: string }
+      - { name: photo_placeholder, label: טקסט חלופי כשאין תמונה, type: string }
+      - { name: name, label: שם, type: string }
+      - { name: role, label: תפקיד, type: string }
+      - { name: lead, label: פסקת פתיחה, type: text }
+      - name: timeline
+        label: ציר מקצועי
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - { name: title, label: כותרת, type: string }
+          - { name: text, label: טקסט, type: text }
+      - { name: highlight_title, label: כותרת ביניים, type: string }
+      - { name: body, label: טקסט, type: text, description: "שורה ריקה מתחילה פסקה חדשה." }
+      - { name: closing, label: פסקת סיום מודגשת, type: text }
+      - name: cta
+        label: רצועת קריאה לפעולה (תחתית הדף)
+        type: object
+        fields:
+          - { name: text, label: טקסט, type: string }
+          - { name: button, label: טקסט הכפתור, type: string }
+
+  # ───────────────────────── Contact ─────────────────────────
+  - name: contact
+    label: יצירת קשר
+    type: file
+    path: src/_data/contact.json
+    fields:
+      - { name: seo_title, label: כותרת הדף בגוגל ובלשונית הדפדפן, type: string }
+      - { name: seo_description, label: תיאור הדף בגוגל, type: text }
+      - name: hero
+        label: פתיח
+        type: object
+        fields:
+          - { name: eyebrow, label: שורה עליונה קטנה, type: string }
+          - { name: title, label: כותרת ראשית, type: text }
+      - { name: lead, label: פסקת פתיחה, type: text }
+      - { name: body, label: טקסט, type: text, description: "שורה ריקה מתחילה פסקה חדשה." }
+      - { name: whatsapp_button, label: טקסט כפתור הוואטסאפ, type: string }
+      - name: form
+        label: טופס
+        type: object
+        fields:
+          - { name: title, label: כותרת הטופס, type: string }
+          - { name: label_name, label: "תווית: שם", type: string }
+          - { name: label_org, label: "תווית: ארגון", type: string }
+          - { name: label_phone, label: "תווית: טלפון", type: string }
+          - { name: label_email, label: "תווית: אימייל", type: string }
+          - { name: label_topic, label: "תווית: נושא", type: string }
+          - { name: label_message, label: "תווית: הודעה", type: string }
+          - { name: topics, label: נושאי פנייה לבחירה, type: string, list: true }
+          - { name: submit, label: טקסט כפתור השליחה, type: string }
+          - { name: note, label: הערה מתחת לטופס, type: text, description: "אם השדה ריק, ההערה לא תוצג." }

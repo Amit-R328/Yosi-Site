@@ -1,0 +1,64 @@
+---
+layout: base.njk
+permalink: payroll.html
+pageKey: payroll
+---
+
+<section class="hero sm">
+  <div class="wrap">
+    <div class="eyebrow">{{ payroll.hero.eyebrow }}</div>
+    <h1>{{ payroll.hero.title }}</h1>
+    <p class="hero-sub">{{ payroll.hero.sub }}</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split wide-l">
+    <div class="reveal">
+      <h2>{{ payroll.question.title }}</h2>
+      <p class="lead" style="margin-top:26px;color:var(--navy)">{{ payroll.question.lead }}</p>
+    </div>
+    <div class="reveal" style="padding-top:8px">
+      {%- for para in payroll.question.body | paras %}
+      <p>{{ para }}</p>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="grey">
+  <div class="wrap">
+    <div class="split">
+      <h2 class="u reveal">{{ payroll.control.title }}</h2>
+      <p class="reveal">{{ payroll.control.text }}</p>
+    </div>
+    <p class="reveal" style="margin-top:50px;font-weight:500;color:var(--navy)">{{ payroll.control.lenses_intro }}</p>
+    <div class="lenses reveal" style="margin-top:20px">
+      {%- for lens in payroll.control.lenses %}
+      <div class="lens"><div class="t"><i></i>{{ lens.title }}</div><p>{{ lens.text }}</p></div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="teal-sec">
+  <div class="wrap">
+    <h2 class="u">{{ payroll.process.title }}</h2>
+    <div class="process">
+      <div class="track"><div class="fill"></div></div>
+      <div class="steps">{% for step in payroll.process.steps %}<div class="step"><div class="dot" aria-hidden="true"><svg><use href="#i-{{ step.icon }}"/></svg></div><div><h3>{{ step.title }}</h3><p>{{ step.text }}</p></div></div>{% endfor %}</div>
+    </div>
+  </div>
+</section>
+
+<section class="grey">
+  <div class="wrap">
+    <h2 class="u reveal">{{ payroll.deliver.title }}</h2>
+    <p class="reveal" style="margin-top:24px">{{ payroll.deliver.intro }}</p>
+    <ol class="deliver">
+      {%- for item in payroll.deliver.items %}
+      <li class="reveal">{{ item }}</li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
